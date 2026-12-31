@@ -18,12 +18,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: czl9707/gh-space-shooter@v1
+      - uses: actions/setup-python@v5
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          output-path: 'game.gif'
-          strategy: 'random'
-          no-commit: 'true'
+          python-version: '3.12'
+
+      # Run the generator directly instead of czl9707/gh-space-shooter@v1:
+      # that action always commits and pushes the GIF to master.
+      # The GIF is written outside the checkout so it can never land on master.
+      - name: Generate GIF
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pip install gh-space-shooter==2.0.5
+          gh-space-shooter "${{ github.repository_owner }}" \
+            --output "$RUNNER_TEMP/game.gif" --strategy random
 
       # The GIF lives alone on the `output` branch as a single commit that is
       # replaced on every run, so old GIFs never pile up in history.
@@ -35,8 +43,8 @@ jobs:
           GIT_COMMITTER_NAME: github-actions[bot]
           GIT_COMMITTER_EMAIL: github-actions[bot]@users.noreply.github.com
         run: |
-          test -s game.gif
-          blob=$(git hash-object -w game.gif)
+          test -s "$RUNNER_TEMP/game.gif"
+          blob=$(git hash-object -w "$RUNNER_TEMP/game.gif")
           tree=$(printf '100644 blob %s\tgame.gif\n' "$blob" | git mktree)
           commit=$(git commit-tree "$tree" -m "Update space shooter game GIF")
           git push --force origin "$commit:refs/heads/output"
