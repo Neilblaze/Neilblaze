@@ -35,6 +35,5 @@ jobs:
           git add assets/stats/stats_light.svg assets/stats/stats_dark.svg
           git diff --cached --quiet && exit 0
           git commit -m "chore: update contribution stats [skip ci]"
-          # prune-history rewrites the branch, so a stale ref is expected
-          # rather than exceptional -- rebase once and retry.
+          # another push may have landed since checkout -- rebase once and retry.
           git push || (git pull --rebase origin "${{ github.ref_name }}" && git push)

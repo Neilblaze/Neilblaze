@@ -627,7 +627,7 @@ My motivations are to stabilize and provide clarity through curiosity. That tend
 <p align="center">
   <img src="https://user-images.githubusercontent.com/48355572/207972307-0f5dcf42-2809-4d82-9a10-24dd878b5010.png">
   <br>
-  <img src="assets/game.gif">
+  <img src="https://raw.githubusercontent.com/Neilblaze/Neilblaze/output/game.gif">
 
 <p align='center'>
 <a href="https://twitter.com/Neilblaze007"><img height="30" src="https://user-images.githubusercontent.com/48355572/207971257-f667150e-17c2-469c-8f9f-24810c4ab522.svg"></a>&nbsp;&nbsp;
